@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+sudo pacman -Syu --noconfirm --needed neovim mako pipewire wireplumber xdg-desktop-portal-hyprland hyprpolkitagent qt5-wayland qt6-wayland ttf-noto-nerd otf-font-awesome waybar hyprland sddm wl-clipboard udiskie rofi-wayland chromium btop alsa-utils bash-completion bat bluetui fastfetch fd impala man-db tldr pipewire-alsa pipewire-pulse snapper pipewire-jack ghostty yazi ffmpeg 7zip jq poppler ripgrep fzf zoxide resvg imagemagick file ueberzugpp vlc vlc-gui-qt vlc-plugin-chromecast
