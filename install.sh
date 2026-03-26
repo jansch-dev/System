@@ -1,2 +1,17 @@
 #!/usr/bin/env bash
-sudo pacman -Syu --noconfirm --needed neovim mako pipewire wireplumber xdg-desktop-portal-hyprland hyprpolkitagent qt5-wayland qt6-wayland ttf-noto-nerd otf-font-awesome waybar hyprland sddm wl-clipboard udiskie rofi-wayland chromium btop alsa-utils bash-completion bat bluetui fastfetch fd impala man-db tldr pipewire-alsa pipewire-pulse snapper pipewire-jack ghostty yazi ffmpeg 7zip jq poppler ripgrep fzf zoxide resvg imagemagick file ueberzugpp vlc vlc-gui-qt vlc-plugin-chromecast
+
+# hyprland
+sudo pacman -Syu --noconfirm --needed xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland hyprland sddm wl-clipboard udiskie hyprlauncher snapper
+
+# waybar and sys tools bluetooth, network, notifications
+sudo pacman -Syu --noconfirm --needed waybar otf-font-awesome pipewire wireplumber alsa-utils pipewire-jack pipewire-pulse swaync bluetui pavucontrol btop snapper git ufw tufw openssh 
+
+# terminal and neovim
+sudo pacman -Syu --noconfirm --needed ghostty ttf-noto-nerd starship bash-completion fastfetch man-db tldr neovim
+
+# yazi
+sudo pacman -Syu --noconfirm --needed yazi ffmpeg 7zip jq poppler ripgrep fzf zoxide resvg imagemagick file ueberzugpp 
+
+# programms
+sudo pacman -Syu --noconfirm --needed chromium vlc vlc-plugin-chromecast 
+
