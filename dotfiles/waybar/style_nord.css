@@ -1,0 +1,177 @@
+@keyframes blink-warning {
+    70% {
+        color: @light;
+    }
+
+    to {
+        color: @light;
+        background-color: @warning;
+    }
+}
+
+@keyframes blink-critical {
+    70% {
+      color: @light;
+    }
+
+    to {
+        color: @light;
+        background-color: @critical;
+    }
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Styles
+ * -------------------------------------------------------------------------- */
+
+/* COLORS */
+
+/* Nord */
+@define-color bg rgba(46, 52, 64, 0.5);
+@define-color light #D8DEE9;
+@define-color warning #ebcb8b;
+@define-color critical #BF616A;
+@define-color nord_bg_blue rgba(84, 100, 132, 0.7);
+@define-color nord_dark_font #434C5E;
+
+/* Reset all styles */
+* {
+    border: none;
+    border-radius: 3px;
+    min-height: 0;
+    margin: 0.1em 0.1em 0.1em 0.1em;
+}
+
+/* The whole bar */
+#waybar {
+    background: @bg;
+    color: @light;
+    font-family: "NotoMono Nerd Font";
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Each module that should blink */
+#battery {
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Each critical module */
+#battery.critical {
+    color: @critical;
+}
+
+/* Each critical that should blink */
+#battery.critical.discharging {
+    animation-name: blink-critical;
+    animation-duration: 2s;
+}
+
+/* Each warning */
+#network.disconnected,
+#battery.warning {
+    background: @warning;
+    color: @nord_dark_font;
+}
+
+/* Each warning that should blink */
+#battery.warning.discharging {
+    animation-name: blink-warning;
+    animation-duration: 3s;
+}
+
+/* And now modules themselves in their respective order */
+
+#custom-power { 
+    background: @nord_bg_blue;
+    font-size: 1.2em;
+    font-weight: bold;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+	padding-left: 0.6em;
+	padding-right: 0.8em;
+}
+
+/* Workspaces stuff */
+
+#workspaces button {
+    font-weight: bold; /* Somewhy the bar-wide setting is ignored*/
+    padding: 0;
+    color: @light;
+    background: none;
+    font-size: 1em;
+}
+
+#clock {
+    background: @nord_bg_blue;
+    font-size: 1.2em;
+    font-weight: bold;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+	padding-left: 0.6em;
+	padding-right: 0.6em;
+}
+
+#bluetooth {
+    background: @nord_bg_blue;
+    font-size: 1.2em;
+    font-weight: bold;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+	padding-left: 0.6em;
+	padding-right: 0.6em;
+}
+
+#pulseaudio { 
+    background: @nord_bg_blue;
+    font-size: 1.2em;
+    font-weight: bold;
+	padding-left: 0.6em;
+	padding-right: 0.6em;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+}
+
+#pulseaudio.source-muted {
+    background: @critical;
+    font-size: 1.2em;
+    font-weight: bold;
+	padding-left: 0.6em;
+	padding-right: 0.6em;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+}
+
+#network {
+    background: @nord_bg_blue;
+    font-size: 1.2em;
+    font-weight: bold;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+	padding-left: 0.6em;
+	padding-right: 0.6em;
+}
+
+#battery {
+    background: @nord_bg_blue;
+    font-size: 1.2em;
+    font-weight: bold;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+	padding-left: 0.6em;
+	padding-right: 0.6em;
+}
+
+#custom-notification { 
+    background: @nord_bg_blue;
+    font-size: 1.2em;
+    font-weight: bold;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+	padding-left: 0.6em;
+	padding-right: 0.7em;
+}
+

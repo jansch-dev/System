@@ -1,22 +1,22 @@
-@keyframes blink-warning {
+@keyframes blink-yellow {
     70% {
-        color: @light;
+        color: @base0;
     }
 
     to {
-        color: @light;
-        background-color: @warning;
+        color: @base0;
+        background-color: @yellow;
     }
 }
 
-@keyframes blink-critical {
+@keyframes blink-red {
     70% {
-      color: @light;
+      color: @base0;
     }
 
     to {
-        color: @light;
-        background-color: @critical;
+        color: @base0;
+        background-color: @red;
     }
 }
 
@@ -26,14 +26,11 @@
  * -------------------------------------------------------------------------- */
 
 /* COLORS */
-
-/* Nord */
-@define-color bg rgba(46, 52, 64, 0.5);
-@define-color light #D8DEE9;
-@define-color warning #ebcb8b;
-@define-color critical #BF616A;
-@define-color nord_bg_blue rgba(84, 100, 132, 0.7);
-@define-color nord_dark_font #434C5E;
+@define-color base03t rgba(0, 43, 54, 0.6); /* background transparent */
+@define-color base03 rgba(0, 43, 54, 0.8); /* background less transparent */
+@define-color base0 rgba(131, 148, 150, 1.0); /* text */
+@define-color red rgba(220, 50, 47, 1.0); /* red */
+@define-color yellow rgba(181, 137, 0, 1.0); /* yellow */
 
 /* Reset all styles */
 * {
@@ -45,8 +42,8 @@
 
 /* The whole bar */
 #waybar {
-    background: @bg;
-    color: @light;
+    background: @base03t;
+    color: @base0;
     font-family: "NotoMono Nerd Font";
     font-size: 12px;
     font-weight: bold;
@@ -59,34 +56,34 @@
     animation-direction: alternate;
 }
 
-/* Each critical module */
-#battery.critical {
-    color: @critical;
+/* Each red module */
+#battery.red {
+    color: @red;
 }
 
-/* Each critical that should blink */
-#battery.critical.discharging {
-    animation-name: blink-critical;
+/* Each red that should blink */
+#battery.red.discharging {
+    animation-name: blink-red;
     animation-duration: 2s;
 }
 
-/* Each warning */
+/* Each yellow */
 #network.disconnected,
-#battery.warning {
-    background: @warning;
-    color: @nord_dark_font;
+#battery.yellow {
+    background: @yellow;
+    color: @base0;
 }
 
-/* Each warning that should blink */
-#battery.warning.discharging {
-    animation-name: blink-warning;
+/* Each yellow that should blink */
+#battery.yellow.discharging {
+    animation-name: blink-yellow;
     animation-duration: 3s;
 }
 
 /* And now modules themselves in their respective order */
 
 #custom-power { 
-    background: @nord_bg_blue;
+    background: @base03;
     font-size: 1.2em;
     font-weight: bold;
 	padding-top: 0.2em;
@@ -100,13 +97,13 @@
 #workspaces button {
     font-weight: bold; /* Somewhy the bar-wide setting is ignored*/
     padding: 0;
-    color: @light;
+    color: @base0;
     background: none;
     font-size: 1em;
 }
 
 #clock {
-    background: @nord_bg_blue;
+    background: @base03;
     font-size: 1.2em;
     font-weight: bold;
 	padding-top: 0.2em;
@@ -116,7 +113,7 @@
 }
 
 #bluetooth {
-    background: @nord_bg_blue;
+    background: @base03;
     font-size: 1.2em;
     font-weight: bold;
 	padding-top: 0.2em;
@@ -126,7 +123,7 @@
 }
 
 #pulseaudio { 
-    background: @nord_bg_blue;
+    background: @base03;
     font-size: 1.2em;
     font-weight: bold;
 	padding-left: 0.6em;
@@ -136,7 +133,7 @@
 }
 
 #pulseaudio.source-muted {
-    background: @critical;
+    background: @red;
     font-size: 1.2em;
     font-weight: bold;
 	padding-left: 0.6em;
@@ -146,7 +143,7 @@
 }
 
 #network {
-    background: @nord_bg_blue;
+    background: @base03;
     font-size: 1.2em;
     font-weight: bold;
 	padding-top: 0.2em;
@@ -156,7 +153,7 @@
 }
 
 #battery {
-    background: @nord_bg_blue;
+    background: @base03;
     font-size: 1.2em;
     font-weight: bold;
 	padding-top: 0.2em;
@@ -166,7 +163,7 @@
 }
 
 #custom-notification { 
-    background: @nord_bg_blue;
+    background: @base03;
     font-size: 1.2em;
     font-weight: bold;
 	padding-top: 0.2em;
