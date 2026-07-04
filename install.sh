@@ -1,17 +1,33 @@
 #!/usr/bin/env bash
 
-# hyprland
-sudo pacman -Syu --noconfirm --needed xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland hyprland sddm wl-clipboard udiskie hyprlauncher snapper cliphist
+# copy dotfiles
+cp -r dotfiles ~/.config/
 
-# waybar and sys tools bluetooth, network, notifications
-sudo pacman -Syu --noconfirm --needed waybar otf-font-awesome pipewire wireplumber alsa-utils pipewire-jack pipewire-pulse swaync bluetui pavucontrol btop snapper git ufw openssh 
+# hyprland
+sudo pacman -Syu --noconfirm --needed xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland hyprland sddm plymouthotf-font-awesome pipewire wireplumber alsa-utils pipewire-jack pipewire-pulse bluetui pavucontrol btop git ufw openssh base-devel
 
 # terminal and neovim
 sudo pacman -Syu --noconfirm --needed ghostty ttf-noto-nerd starship bash-completion fastfetch man-db tldr neovim luarocks
 
 # yazi
-sudo pacman -Syu --noconfirm --needed yazi ffmpeg 7zip jq poppler ripgrep fzf zoxide resvg imagemagick file ueberzugpp 
+sudo pacman -Syu --noconfirm --needed yazi ffmpeg 7zip jq poppler ripgrep fzf zoxide resvg imagemagick file ueberzugpp
+
+#install paru AUR helper
+git clone https://aur.archlinux.org/paru.git
+cd paru
+makepkg -si
+
+# install nocalia shell
+sudo paru -S noctalia-shell --noconfirm --needed
 
 # programms
-sudo pacman -Syu --noconfirm --needed chromium vlc vlc-plugin-chromecast 
+sudo paru -S brave-origin-bin --noconfirm --needed
+
+# configure bashrc
+cat << 'EOF' >> ~/.bashrc
+export EDITOR="nvim"
+export VISUAL="nvim"
+eval "$(starship init bash)"
+EOF
+source ~/.bashrc
 

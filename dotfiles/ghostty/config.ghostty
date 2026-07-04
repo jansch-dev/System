@@ -1,3 +1,4 @@
 font-family = "NotoMono Nerd Font"
-theme = iTerm2 Solarized Dark
+#theme = iTerm2 Solarized Dark
+theme = Everforest Dark Hard
 confirm-close-surface = false
