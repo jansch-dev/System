@@ -1,0 +1,4 @@
+[Castnow]
+title=Castnow and Chromecast
+description=Command line Chromecast player and discovery
+ports=4100/tcp|1900,5353,32768:61000/udp

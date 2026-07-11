@@ -7,7 +7,7 @@ mkdir -p ~/.config
 cp -r ~/System/dotfiles/* ~/.config/
 
 # install packages
-sudo pacman -Syu --noconfirm --needed xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland hyprland sddm plymouth otf-font-awesome pipewire wireplumber alsa-utils pipewire-jack pipewire-pulse bluetui pavucontrol btop git ufw openssh base-devel ghostty ttf-noto-nerd starship bash-completion fastfetch man-db tldr neovim luarocks yazi ffmpeg 7zip jq poppler ripgrep fzf zoxide resvg imagemagick file ueberzugpp nvidia-open cliphist openssh
+sudo pacman -Syu --noconfirm --needed xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland hyprland sddm plymouth otf-font-awesome pipewire wireplumber alsa-utils pipewire-jack pipewire-pulse bluetui pavucontrol btop git ufw openssh base-devel ghostty ttf-noto-nerd starship bash-completion fastfetch man-db tldr neovim luarocks yazi ffmpeg 7zip jq poppler ripgrep fzf zoxide resvg imagemagick file ueberzugpp nvidia-open cliphist openssh tree-sitter-cli grim slurp wl-clipboard jq satty tesseract tesseract-data-deu tesseract-data-eng wf-recorder mpv tree
 
 #install paru AUR helper
 git clone https://aur.archlinux.org/paru.git /tmp/paru
@@ -15,8 +15,12 @@ git clone https://aur.archlinux.org/paru.git /tmp/paru
 rm -rf /tmp/paru
 
 # install AUR packages
-paru -S --noconfirm --needed noctalia-shell brave-origin-bin
+paru -S --noconfirm --needed noctalia-shell brave-origin-bin castnow-git
 
+# add UFW profile for castnow and enable it
+sudo mkdir -p /etc/ufw/applications.d/
+sudo cp ~/System/ufw-castnow /etc/ufw/applications.d/
+sudo ufw allow Castnow
 
 # configure bashrc
 cat << 'EOF' >> ~/.bashrc
