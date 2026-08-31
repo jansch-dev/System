@@ -1,0 +1,1 @@
+https://webdav.url/user /home/user/Folder davfs rw,user,uid=1000,file_mode=700,dir_mode=700,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=30 0 0   
