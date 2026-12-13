@@ -1,7 +1,0 @@
-require("mini.map").setup()
-vim.keymap.set('n', '<Leader>mc', MiniMap.close, { silent = true, desc = 'Map close' })
-vim.keymap.set('n', '<Leader>mf', MiniMap.toggle_focus, { silent = true, desc = 'Map toggle focus' })
-vim.keymap.set('n', '<Leader>mo', MiniMap.open, { silent = true, desc = 'Map open' })
-vim.keymap.set('n', '<Leader>mr', MiniMap.refresh, { silent = true, desc = 'Map refresh' })
-vim.keymap.set('n', '<Leader>ms', MiniMap.toggle_side, { silent = true, desc = 'Map switch side' })
-vim.keymap.set('n', '<Leader>mt', MiniMap.toggle, { silent = true, desc = 'Map toggle' })
